@@ -18,8 +18,31 @@ class Player():
             self.hitbox.bottom = 480
         if self.hitbox.top < 0:
             self.hitbox.top = 0
+class Ball():
+    def __init__(self, x, y, speed):
+        self.hitbox = Rect(x,y,35,35)
+        self.speed = speed
+        self.speed_x = speed
+        self.speed_y = speed
+    def move(self):
+        self.hitbox.x += self.speed_x
+        self.hitbox.y += self.speed_y
+        if self.hitbox.top < 0:
+            self.speed_y = self.speed
+        if self.hitbox.bottom > 480:
+            self.speed_y = -self.speed
+        if self.hitbox.left < 0:
+            self.speed_x = self.speed
+        if self.hitbox.right > 720:
+            self.speed_x = -self.speed
+        
+        
+
+
+
 
 player1 = Player(50, 240, 3)
+ball = Ball(540,360,3)
 while True:
     win.fill((255, 255, 255))
     event_list = event.get()
@@ -28,5 +51,7 @@ while True:
             exit()
     player1.move()
     draw.rect(win, (3, 28, 252), player1.hitbox)
+    ball.move()
+    draw.rect(win, (3, 28, 252), ball.hitbox)
     display.update()
     clock.tick(60)
