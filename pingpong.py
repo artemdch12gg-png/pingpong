@@ -18,6 +18,16 @@ class Player():
             self.hitbox.bottom = 480
         if self.hitbox.top < 0:
             self.hitbox.top = 0
+        if self.hitbox.colliderect(ball.hitbox):
+            ball.speed_x = ball.speed
+    def autopilot(self):
+        self.hitbox.y = ball.hitbox.y
+        if self.hitbox.colliderect(ball.hitbox):
+            ball.speed_x = -ball.speed
+
+
+
+
 class Ball():
     def __init__(self, x, y, speed):
         self.hitbox = Rect(x,y,35,35)
@@ -42,6 +52,7 @@ class Ball():
 
 
 player1 = Player(50, 240, 3)
+player2 = Player(620, 240, 3)
 ball = Ball(540,360,3)
 while True:
     win.fill((255, 255, 255))
@@ -52,6 +63,8 @@ while True:
     player1.move()
     draw.rect(win, (3, 28, 252), player1.hitbox)
     ball.move()
-    draw.rect(win, (3, 28, 252), ball.hitbox)
+    draw.rect(win, (157, 3, 252), ball.hitbox)
+    draw.rect(win, (252, 3, 3), player2.hitbox)
+    player2.autopilot()
     display.update()
     clock.tick(60)
